@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analytics | E-Commerce Compliance Monitor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="analytics.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-tab">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="analytics.html" class="nav-tab active" aria-current="page">
+                <i class="fas fa-chart-line"></i> Analytics
+            </a>
+            <a href="scanner.html" class="nav-tab">
+                <i class="fas fa-search"></i> Scanner
+            </a>
+            <a href="archive.html" class="nav-tab">
+                <i class="fas fa-archive"></i> Archive
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <h1>E-Commerce Compliance Analytics</h1>
+            <div class="system-status">
+                <span class="status-indicator status-normal"></span>
+                <span>System Status: Normal</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <span>Welcome, Admin</span> | 
+                <a href="#" onclick="handleLogout()">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Geographic Heatmap Section -->
+        <section class="heatmap-section">
+            <div class="section-title">Geographic Violation Heatmap</div>
+            <div class="heatmap-container">
+                <div class="heatmap">
+                    <span>[India Map Placeholder]<br>Violation density by region/district</span>
+                </div>
+                <div class="heat-legend">
+                    <span><div class="circle low"></div>Low (0-10)</span>
+                    <span><div class="circle med"></div>Medium (11-25)</span>
+                    <span><div class="circle high"></div>High (26-50)</span>
+                    <span><div class="circle crit"></div>Critical (50+)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboards and Advanced Filters Row -->
+        <div class="main-row">
+            <!-- Platform Rankings Tables -->
+            <div class="leaderboard-section">
+                <div class="section-title">Platform Compliance Leaderboard</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Platform</th>
+                                <th>Score (%)</th>
+                                <th>Trend</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="rank">1</td>
+                                <td>Amazon</td>
+                                <td>89.8</td>
+                                <td class="trend positive">↑ 1.7%</td>
+                            </tr>
+                            <tr>
+                                <td class="rank">2</td>
+                                <td>Flipkart</td>
+                                <td>86.2</td>
+                                <td class="trend negative">↓ 0.8%</td>
+                            </tr>
+                            <tr>
+                                <td class="rank">3</td>
+                                <td>Snapdeal</td>
+                                <td>79.1</td>
+                                <td class="trend positive">↑ 0.3%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="section-title">Top Sellers by Compliance</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Seller</th>
+                                <th>Score (%)</th>
+                                <th>Products</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="rank">1</td>
+                                <td>Organic Foods</td>
+                                <td>95.2</td>
+                                <td>1,245</td>
+                            </tr>
+                            <tr>
+                                <td class="rank">2</td>
+                                <td>Kitchen Pro</td>
+                                <td>91.1</td>
+                                <td>854</td>
+                            </tr>
+                            <tr>
+                                <td class="rank">3</td>
+                                <td>Tech Solutions</td>
+                                <td>87.5</td>
+                                <td>692</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Advanced Filters Sidebar -->
+            <aside class="filters-section">
+                <div class="section-title">Advanced Filters</div>
+                <form class="filters-form" id="analytics-filters-form">
+                    <div class="filter-group">
+                        <label for="date-from">Date Range</label>
+                        <div class="date-range">
+                            <input type="date" id="date-from" class="date-input" value="2025-09-01">
+                            <span class="date-separator">to</span>
+                            <input type="date" id="date-to" class="date-input" value="2025-09-30">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="platform-filter">Platforms</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="platforms" value="amazon" checked>
+                                <span class="checkmark"></span>
+                                Amazon
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="platforms" value="flipkart" checked>
+                                <span class="checkmark"></span>
+                                Flipkart
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="platforms" value="snapdeal">
+                                <span class="checkmark"></span>
+                                Snapdeal
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="platforms" value="myntra">
+                                <span class="checkmark"></span>
+                                Myntra
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Geographic Regions</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="regions" value="north" checked>
+                                <span class="checkmark"></span>
+                                North India
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="regions" value="south" checked>
+                                <span class="checkmark"></span>
+                                South India
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="regions" value="west">
+                                <span class="checkmark"></span>
+                                West India
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="regions" value="east">
+                                <span class="checkmark"></span>
+                                East India
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Product Categories</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="categories" value="electronics" checked>
+                                <span class="checkmark"></span>
+                                Electronics
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="categories" value="food" checked>
+                                <span class="checkmark"></span>
+                                Food & Beverages
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="categories" value="textiles">
+                                <span class="checkmark"></span>
+                                Textiles
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="categories" value="cosmetics">
+                                <span class="checkmark"></span>
+                                Cosmetics
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="confidence-slider">Confidence Level: <span id="confidence-value">70%</span></label>
+                        <input type="range" id="confidence-slider" min="0" max="100" value="70" class="slider">
+                    </div>
+
+                    <div class="filter-actions">
+                        <button type="submit" class="apply-filters-btn">Apply Filters</button>
+                        <button type="button" class="reset-filters-btn" id="reset-filters">Reset</button>
+                    </div>
+                </form>
+            </aside>
+        </div>
+
+        <!-- Violation Breakdown Charts -->
+        <section class="charts-section">
+            <div class="section-title">Violation Breakdown Analytics</div>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>By Regulation Type</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="regulationChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>By Severity Level</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="severityChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Violation Trends Over Time</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trendsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 Ministry of Consumer Affairs, Government of India
+    </footer>
+
+    <script src="analytics.js"></script>
+
+    <!-- Chatbot icon at bottom -->
+<div class="chatbot-container">
+    <button class="chatbot-btn" id="chatbotBtn">
+        <i class="fas fa-comments"></i>
+    </button>
+    <div class="chatbot-tooltip">Need help? Chat with us!</div>
+</div>
+</body>
+</html>

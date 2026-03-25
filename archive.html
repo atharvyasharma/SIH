@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Archive | E-Commerce Compliance Monitor</title>
+    <link rel="stylesheet" href="archive.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation - Dashboard Style -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-tab">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="analytics.html" class="nav-tab">
+                <i class="fas fa-chart-line"></i> Analytics
+            </a>
+            <a href="scanner.html" class="nav-tab">
+                <i class="fas fa-search"></i> Scanner
+            </a>
+            <a href="archive.html" class="nav-tab active" aria-current="page">
+                <i class="fas fa-archive"></i> Archive
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header - Dashboard Style -->
+    <header>
+        <div class="header-left">
+            <h1>E-Commerce Compliance Archive</h1>
+            <div class="system-status">
+                <span class="status-indicator status-normal"></span>
+                <span>System Status: Normal</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <span>Welcome, Admin</span> | 
+                <a href="#" onclick="handleLogout()">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Search & Filter Panel -->
+        <section class="search-section">
+            <div class="section-title">Advanced Search & Filters</div>
+            <div class="search-panel">
+                <div class="search-row">
+                    <input type="text" id="search-input" placeholder="Search by product name, URL, violation type..." class="search-input">
+                    <button type="button" id="search-btn" class="search-btn">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                    <button type="button" id="reset-btn" class="reset-btn">
+                        <i class="fas fa-undo"></i> Reset
+                    </button>
+                </div>
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Date Range</label>
+                        <div class="date-range">
+                            <input type="date" id="from-date" value="2025-01-01" class="date-input">
+                            <span class="date-separator">to</span>
+                            <input type="date" id="to-date" value="2025-09-30" class="date-input">
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>Platform</label>
+                        <select id="platform-filter" multiple>
+                            <option>Amazon</option>
+                            <option>Flipkart</option>
+                            <option>Snapdeal</option>
+                            <option>Others</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Violation Type</label>
+                        <select id="violation-filter" multiple>
+                            <option>Legal Metrology</option>
+                            <option>FSSAI</option>
+                            <option>BIS</option>
+                            <option>Missing MRP</option>
+                            <option>Country Origin</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Confidence Range</label>
+                        <select id="confidence-filter">
+                            <option>All</option>
+                            <option>High (>90%)</option>
+                            <option>Medium (70-90%)</option>
+                            <option>Low (<70%)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Review Status</label>
+                        <select id="review-filter">
+                            <option>All</option>
+                            <option>Reviewed Only</option>
+                            <option>Pending Review</option>
+                            <option>Flagged</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section">
+            <div class="results-header">
+                <div class="section-title">Compliance Records (Showing 1-50 of 45,678)</div>
+                <div class="bulk-actions">
+                    <span class="selected-count">Selected: <span id="selected-count">0</span> records</span>
+                    <button class="bulk-btn" id="bulk-report">
+                        <i class="fas fa-file-alt"></i> Generate Reports
+                    </button>
+                    <button class="bulk-btn" id="bulk-export">
+                        <i class="fas fa-download"></i> Export CSV
+                    </button>
+                    <button class="bulk-btn" id="bulk-review">
+                        <i class="fas fa-check"></i> Mark Reviewed
+                    </button>
+                    <button class="bulk-btn danger" id="bulk-delete">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="results-table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="select-all"></th>
+                            <th>Product Name</th>
+                            <th>Platform</th>
+                            <th>Scan Date</th>
+                            <th>Violations</th>
+                            <th>Confidence</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-tbody">
+                        <tr>
+                            <td><input type="checkbox" class="row-select"></td>
+                            <td>Organic Honey 500g</td>
+                            <td>Amazon</td>
+                            <td>Sep 12, 2025</td>
+                            <td><span class="violation-tag critical">Missing FSSAI</span></td>
+                            <td><span class="confidence low">45%</span></td>
+                            <td><span class="status pending">Pending Review</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn">View</button>
+                                    <button class="action-btn">Edit</button>
+                                    <button class="action-btn">Report</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" class="row-select"></td>
+                            <td>LED Bulb 9W</td>
+                            <td>Flipkart</td>
+                            <td>Sep 11, 2025</td>
+                            <td><span class="violation-tag moderate">Missing BIS</span></td>
+                            <td><span class="confidence medium">78%</span></td>
+                            <td><span class="status reviewed">Reviewed</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn">View</button>
+                                    <button class="action-btn">Edit</button>
+                                    <button class="action-btn">Report</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" class="row-select"></td>
+                            <td>Pressure Cooker 3L</td>
+                            <td>Amazon</td>
+                            <td>Sep 10, 2025</td>
+                            <td><span class="violation-tag minor">Incomplete MRP</span></td>
+                            <td><span class="confidence high">92%</span></td>
+                            <td><span class="status reviewed">Reviewed</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn">View</button>
+                                    <button class="action-btn">Edit</button>
+                                    <button class="action-btn">Report</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" class="row-select"></td>
+                            <td>Baby Formula 400g</td>
+                            <td>Flipkart</td>
+                            <td>Sep 09, 2025</td>
+                            <td><span class="violation-tag moderate">Missing Origin</span></td>
+                            <td><span class="confidence medium">71%</span></td>
+                            <td><span class="status flagged">Flagged</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn">View</button>
+                                    <button class="action-btn">Edit</button>
+                                    <button class="action-btn">Report</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" class="row-select"></td>
+                            <td>Turmeric Powder 100g</td>
+                            <td>Amazon</td>
+                            <td>Sep 08, 2025</td>
+                            <td><span class="violation-tag critical">Multiple Issues</span></td>
+                            <td><span class="confidence low">55%</span></td>
+                            <td><span class="status pending">Pending Review</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn">View</button>
+                                    <button class="action-btn">Edit</button>
+                                    <button class="action-btn">Report</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn" id="prev-page">Previous</button>
+                <div class="page-numbers">
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <span>...</span>
+                    <button class="page-btn">912</button>
+                </div>
+                <button class="page-btn" id="next-page">Next</button>
+                <select id="page-size" class="page-size">
+                    <option value="25">25 per page</option>
+                    <option value="50" selected>50 per page</option>
+                    <option value="100">100 per page</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Archive Analytics Summary -->
+        <section class="analytics-section">
+            <div class="section-title">Archive Analytics Summary</div>
+            <div class="analytics-summary">
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <div class="card-title">Total Records</div>
+                            <i class="fas fa-database card-icon"></i>
+                        </div>
+                        <div class="card-value">45,678</div>
+                        <div class="card-trend positive">+12% this month</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <div class="card-title">Compliance Rate</div>
+                            <i class="fas fa-check-circle card-icon"></i>
+                        </div>
+                        <div class="card-value">87.4%</div>
+                        <div class="card-trend negative">-0.5% from last month</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <div class="card-title">Avg Confidence</div>
+                            <i class="fas fa-chart-line card-icon"></i>
+                        </div>
+                        <div class="card-value">78.9%</div>
+                        <div class="card-trend positive">+2.1% improvement</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <div class="card-title">Manual Reviews</div>
+                            <i class="fas fa-clock card-icon"></i>
+                        </div>
+                        <div class="card-value">23</div>
+                        <div class="card-trend neutral">Pending action</div>
+                    </div>
+                </div>
+
+                <div class="summary-details charts-2col">
+                    <div class="detail-section">
+                        <h4>Top Violations (Selected Period)</h4>
+                        <div class="chart-box">
+                            <canvas id="topViolationsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="detail-section">
+                        <h4>Platform Distribution</h4>
+                        <div class="chart-box">
+                            <canvas id="platformDistributionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 Ministry of Consumer Affairs, Government of India
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <button class="chatbot-btn" id="chatbotBtn">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div class="chatbot-tooltip">Need help? Chat with us!</div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="archive_charts.js"></script>
+    <script src="archive.js"></script>
+</body>
+</html>

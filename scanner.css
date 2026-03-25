@@ -1,0 +1,699 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: #f5f7fa;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* Navigation */
+.navbar {
+    background: #094293;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+}
+
+.nav-tab {
+    color: white;
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.nav-tab:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.nav-tab.active {
+    background: rgba(255,255,255,0.1);
+    border-bottom-color: #ee781d;
+}
+
+/* Header */
+header {
+    background: #094293;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10b981;
+}
+
+.user-info {
+    font-weight: 500;
+}
+
+.user-info a {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Container */
+.container {
+    max-width: 1400px;
+    margin: 2rem auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 2rem;
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #094293;
+    margin-bottom: 1.5rem;
+    padding-left: 12px;
+    border-left: 6px solid #ee781d;
+}
+
+/* Job Creation Section */
+.job-creation-section {
+    margin-bottom: 3rem;
+}
+
+.job-form {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 2rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.form-group select,
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    background: white;
+}
+
+.form-group select:focus,
+.form-group input[type="text"]:focus {
+    outline: none;
+    border-color: #094293;
+    box-shadow: 0 0 0 3px rgba(9, 66, 147, 0.1);
+}
+
+.platform-checkboxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+
+.checkbox-label:hover {
+    background: #f0f9ff;
+}
+
+.checkbox-label input[type="checkbox"] {
+    margin-right: 0.75rem;
+    width: 16px;
+    height: 16px;
+    accent-color: #094293;
+}
+
+.form-hint {
+    color: #6b7280;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: #094293;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0c5aa6;
+}
+
+.btn-secondary {
+    background: #ee781d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #d97706;
+}
+
+/* Active Jobs Section */
+.active-jobs-section {
+    margin-bottom: 3rem;
+}
+
+.active-jobs-container {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.jobs-header {
+    display: grid;
+    grid-template-columns: 120px 150px 120px 200px 120px 1fr 150px;
+    background: #094293;
+    color: white;
+}
+
+.header-cell {
+    padding: 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border-right: 1px solid rgba(255,255,255,0.2);
+}
+
+.header-cell:last-child {
+    border-right: none;
+}
+
+.jobs-body {
+    min-height: 100px;
+    background: white;
+}
+
+.no-jobs-message {
+    padding: 2rem;
+    text-align: center;
+    color: #64748b;
+    font-style: italic;
+}
+
+.job-row {
+    display: grid;
+    grid-template-columns: 120px 150px 120px 200px 120px 1fr 150px;
+    border-bottom: 1px solid #e2e8f0;
+    align-items: center;
+}
+
+.job-row:last-child {
+    border-bottom: none;
+}
+
+.job-cell {
+    padding: 1rem;
+    font-size: 0.875rem;
+}
+
+.progress-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #ee781d;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.job-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.control-btn {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid #094293;
+    background: white;
+    color: #094293;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.control-btn:hover {
+    background: #094293;
+    color: white;
+}
+
+.control-btn.danger {
+    border-color: #dc2626;
+    color: #dc2626;
+}
+
+.control-btn.danger:hover {
+    background: #dc2626;
+    color: white;
+}
+
+/* Pipeline Section */
+.pipeline-section {
+    margin-bottom: 3rem;
+}
+
+.pipeline-container {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 2rem;
+}
+
+.pipeline-stages {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.stage {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stage.active {
+    border-color: #ee781d;
+    box-shadow: 0 0 0 2px rgba(238, 120, 29, 0.1);
+}
+
+.stage-icon {
+    font-size: 2rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+}
+
+.stage.active .stage-icon {
+    color: #ee781d;
+}
+
+.stage-name {
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.stage-status {
+    font-size: 0.875rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.stage-status.idle {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.stage-status.running {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.stage-status.completed {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.stage-status.error {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.pipeline-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.metric-item {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.metric-label {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+}
+
+.metric-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #094293;
+}
+
+/* History Section */
+.history-section {
+    margin-bottom: 2rem;
+}
+
+.table-container {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.history-table th,
+.history-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.history-table th {
+    background: #094293;
+    color: white;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+}
+
+.history-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-completed {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.status-running {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.status-failed {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.page-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #374151;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.page-btn:hover {
+    background: #f9fafb;
+}
+
+.page-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.page-info {
+    font-weight: 600;
+    color: #374151;
+}
+
+/* Footer */
+footer {
+    background: #094293;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        margin: 1rem;
+        padding: 1rem;
+    }
+    
+    .nav-container {
+        flex-direction: column;
+    }
+    
+    header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .platform-checkboxes {
+        grid-template-columns: 1fr;
+    }
+    
+    .jobs-header,
+    .job-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .pipeline-stages,
+    .pipeline-metrics {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+}
+
+/* Chatbot styles */
+.chatbot-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1000;
+}
+
+.chatbot-btn {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.chatbot-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.chatbot-btn:hover::before {
+  transform: translateX(100%);
+}
+
+.chatbot-btn:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 12px 40px rgba(59, 130, 246, 0.6);
+}
+
+.chatbot-btn::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #3b82f6, #1d4ed8, #3b82f6);
+  border-radius: 50%;
+  z-index: -1;
+  animation: chatbot-pulse 2s infinite;
+}
+
+@keyframes chatbot-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.chatbot-tooltip {
+  position: absolute;
+  bottom: 80px;
+  right: 0;
+  background: #1f2937;
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.chatbot-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 20px;
+  border: 6px solid transparent;
+  border-top-color: #1f2937;
+}
+
+.chatbot-container:hover .chatbot-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+  .chatbot-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+  }
+}
+/* Quick Fix - Force all buttons visible */
+.job-controls {
+    display: flex !important;
+    gap: 0.2rem !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    min-width: 180px !important;
+}
+
+.control-btn {
+    flex-shrink: 0 !important;
+    font-size: 0.65rem !important;
+    padding: 0.2rem 0.4rem !important;
+    min-width: 40px !important;
+}

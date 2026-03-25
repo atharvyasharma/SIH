@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compliance Dashboard | E-Commerce Compliance Monitor</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-tab active" aria-current="page">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="analytics.html" class="nav-tab">
+                <i class="fas fa-chart-line"></i> Analytics
+            </a>
+            <a href="scanner.html" class="nav-tab">
+                <i class="fas fa-search"></i> Scanner
+            </a>
+            <a href="archive.html" class="nav-tab">
+                <i class="fas fa-archive"></i> Archive
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <h1>E-Commerce Compliance Monitor</h1>
+            <div class="system-status">
+                <span class="status-indicator status-normal"></span>
+                <span>System Status: Normal</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <span>Welcome, Admin</span> | 
+                <a href="#" onclick="handleLogout()">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Top Metrics Cards -->
+        <section class="metrics-section">
+            <div class="section-title">Dashboard Overview</div>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Products Scanned Today</h3>
+                        <i class="fas fa-search metric-icon"></i>
+                    </div>
+                    <div class="metric-value">3,247</div>
+                    <div class="metric-change positive">
+                        <i class="fas fa-arrow-up"></i> +8.3%
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Total Violations Found</h3>
+                        <i class="fas fa-exclamation-triangle metric-icon"></i>
+                    </div>
+                    <div class="metric-value">47</div>
+                    <div class="metric-change negative">
+                        <i class="fas fa-arrow-down"></i> -2.1%
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Average Compliance Score</h3>
+                        <i class="fas fa-chart-line metric-icon"></i>
+                    </div>
+                    <div class="metric-value">92.4%</div>
+                    <div class="metric-change positive">
+                        <i class="fas fa-arrow-up"></i> +1.7%
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Pending Manual Reviews</h3>
+                        <i class="fas fa-clock metric-icon"></i>
+                    </div>
+                    <div class="metric-value">12</div>
+                    <div class="metric-change neutral">No change</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Scanner Status -->
+        <section class="scanner-section">
+            <div class="section-title">Live Scanner Status</div>
+            <div class="scanner-panel">
+                <div class="scanner-details">
+                    <div class="scanner-row">
+                        <span class="label">Current Platform:</span>
+                        <span class="value" id="current-platform">Amazon</span>
+                    </div>
+                    <div class="scanner-row">
+                        <span class="label">Categories:</span>
+                        <span class="value" id="current-categories">Electronics, Personal Care</span>
+                    </div>
+                    <div class="scanner-row">
+                        <span class="label">Current Product:</span>
+                        <span class="value" id="current-product">Wireless Bluetooth Headphones</span>
+                    </div>
+                    <div class="scanner-row">
+                        <span class="label">Last Update:</span>
+                        <span class="value" id="last-update">3 minutes ago</span>
+                    </div>
+                </div>
+                
+                <div class="progress-section">
+                    <div class="progress-header">
+                        <span>Scan Progress</span>
+                        <span class="progress-percentage" id="progress-percent">74%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 74%"></div>
+                    </div>
+                    <div class="progress-footer">
+                        <span>Estimated time remaining: <span id="eta">8 minutes</span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Filters -->
+        <section class="filters-section">
+            <div class="section-title">Quick Filters</div>
+            <form class="filters-form" id="filters-form">
+                <div class="filter-group">
+                    <label for="platform-filter">Platform</label>
+                    <select id="platform-filter" name="platform">
+                        <option value="all">All Platforms</option>
+                        <option value="amazon">Amazon</option>
+                        <option value="flipkart">Flipkart</option>
+                        <option value="snapdeal">Snapdeal</option>
+                        <option value="myntra">Myntra</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="time-filter">Time Period</label>
+                    <select id="time-filter" name="time">
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="quarter">This Quarter</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="violation-filter">Violation Type</label>
+                    <select id="violation-filter" name="violation">
+                        <option value="all">All Types</option>
+                        <option value="legal">Legal Metrology</option>
+                        <option value="fssai">FSSAI</option>
+                        <option value="bis">BIS</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="confidence-filter">Confidence Level</label>
+                    <select id="confidence-filter" name="confidence">
+                        <option value="all">All Levels</option>
+                        <option value="high">High (≥90%)</option>
+                        <option value="medium">Medium (70-89%)</option>
+                        <option value="low">Low (<70%)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="apply-filters-btn">Apply Filters</button>
+            </form>
+        </section>
+
+        <!-- Recent Violations Table -->
+        <section class="violations-section">
+            <div class="section-title">Recent Violations</div>
+            <div class="table-controls">
+                <input type="text" id="search-input" placeholder="Search violations..." class="search-input">
+                <button class="export-btn" id="export-btn">
+                    <i class="fas fa-download"></i> Export CSV
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table id="violations-table">
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Platform</th>
+                            <th>Violation Type</th>
+                            <th>Confidence Score</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="violations-tbody">
+                        <!-- Data populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn" id="prev-btn">Previous</button>
+                <span class="page-info" id="page-info">Page 1 of 1</span>
+                <button class="page-btn" id="next-btn">Next</button>
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="actions-section">
+            <div class="actions-grid">
+                <button class="action-btn primary" id="start-scan-btn">
+                    <i class="fas fa-play"></i> Start New Scan
+                </button>
+                <button class="action-btn secondary" id="view-all-btn">
+                    <i class="fas fa-list"></i> View All Violations
+                </button>
+                <button class="action-btn secondary" id="generate-report-btn">
+                    <i class="fas fa-file-alt"></i> Generate Report
+                </button>
+                <button class="action-btn secondary" id="export-data-btn">
+                    <i class="fas fa-download"></i> Export Data
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 Ministry of Consumer Affairs, Government of India
+    </footer>
+
+    <script src="dashboard.js"></script>
+
+    <!-- Chatbot icon at bottom -->
+<div class="chatbot-container">
+    <button class="chatbot-btn" id="chatbotBtn">
+        <i class="fas fa-comments"></i>
+    </button>
+    <div class="chatbot-tooltip">Need help? Chat with us!</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance Scanner - Dashboard</title>
+    <link rel="stylesheet" href="scanner.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-tab">
+                <i class="fas fa-tachometer-alt"></i>
+                Dashboard
+            </a>
+            <a href="analytics.html" class="nav-tab">
+                <i class="fas fa-chart-line"></i>
+                Analytics
+            </a>
+            <a href="scanner.html" class="nav-tab active">
+                <i class="fas fa-search"></i>
+                Scanner
+            </a>
+            <a href="archive.html" class="nav-tab">
+                <i class="fas fa-archive"></i>
+                Archive
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <h1>Compliance Scanner</h1>
+            <div class="system-status">
+                <div class="status-indicator"></div>
+                System Status: Online
+            </div>
+        </div>
+        <div class="user-info">
+            Welcome, Admin | <a href="#" onclick="handleLogout()">Logout</a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Job Creation Section -->
+        <section class="job-creation-section">
+            <h2 class="section-title">Configure New Scan Job</h2>
+            
+            <form id="job-form" class="job-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobType">Job Type</label>
+                        <select id="jobType" name="jobType" required>
+                            <option value="">Select Job Type</option>
+                            <option value="initial">Initial Scan</option>
+                            <option value="rescan">Re-scan</option>
+                            <option value="targeted">Targeted Check</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority" name="priority" required>
+                            <option value="normal">Normal</option>
+                            <option value="high">High</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Platforms</label>
+                    <div class="platform-checkboxes">
+                        <label class="checkbox-label platform-amazon">
+                            <input type="checkbox" name="platforms" value="amazon">
+                            <i class="fab fa-amazon platform-icon"></i>
+                            <span>Amazon</span>
+                        </label>
+                        <label class="checkbox-label platform-flipkart">
+                            <input type="checkbox" name="platforms" value="flipkart">
+                            <i class="fas fa-shopping-bag platform-icon"></i>
+                            <span>Flipkart</span>
+                        </label>
+                        <label class="checkbox-label platform-snapdeal">
+                            <input type="checkbox" name="platforms" value="snapdeal">
+                            <i class="fas fa-tags platform-icon"></i>
+                            <span>Snapdeal</span>
+                        </label>
+                        <label class="checkbox-label platform-myntra">
+                            <input type="checkbox" name="platforms" value="myntra">
+                            <i class="fas fa-tshirt platform-icon"></i>
+                            <span>Myntra</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="categories">Categories</label>
+                    <select id="categories" name="categories" multiple size="6">
+                        <option value="electronics">Electronics</option>
+                        <option value="food">Food & Beverages</option>
+                        <option value="textiles">Textiles & Clothing</option>
+                        <option value="cosmetics">Cosmetics & Personal Care</option>
+                        <option value="home">Home & Kitchen</option>
+                        <option value="sports">Sports & Fitness</option>
+                    </select>
+                    <div class="form-hint">Hold Ctrl/Cmd to select multiple categories</div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-play"></i>
+                        Start Scan Job
+                    </button>
+                    <button type="button" id="schedule-job-btn" class="btn btn-secondary">
+                        <i class="fas fa-clock"></i>
+                        Schedule Job
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Active Jobs Section -->
+        <section class="active-jobs-section">
+            <h2 class="section-title">Active Scan Jobs</h2>
+            
+            <div class="active-jobs-container">
+                <div class="jobs-header">
+                    <div class="header-cell">Job ID</div>
+                    <div class="header-cell">Platform(s)</div>
+                    <div class="header-cell">Type</div>
+                    <div class="header-cell">Progress</div>
+                    <div class="header-cell">Processed</div>
+                    <div class="header-cell">Current Product</div>
+                    <div class="header-cell">Controls</div>
+                </div>
+                <div id="active-jobs-body" class="jobs-body">
+                    <div class="no-jobs-message">No active jobs currently running</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pipeline Section -->
+        <section class="pipeline-section">
+            <h2 class="section-title">Live Processing Pipeline</h2>
+            
+            <div class="pipeline-container">
+                <div class="pipeline-stages">
+                    <div class="stage" data-stage="crawling">
+                        <div class="stage-icon">
+                            <i class="fas fa-spider"></i>
+                        </div>
+                        <div class="stage-name">Crawling</div>
+                        <div id="stage-crawling" class="stage-status idle">Idle</div>
+                    </div>
+                    <div class="stage" data-stage="ocr">
+                        <div class="stage-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="stage-name">OCR Processing</div>
+                        <div id="stage-ocr" class="stage-status idle">Idle</div>
+                    </div>
+                    <div class="stage" data-stage="rules">
+                        <div class="stage-icon">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <div class="stage-name">Rule Engine</div>
+                        <div id="stage-rules" class="stage-status idle">Idle</div>
+                    </div>
+                    <div class="stage" data-stage="report">
+                        <div class="stage-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stage-name">Report Generation</div>
+                        <div id="stage-report" class="stage-status idle">Idle</div>
+                    </div>
+                </div>
+
+                <div class="pipeline-metrics">
+                    <div class="metric-item">
+                        <div class="metric-label">Products Found</div>
+                        <div id="metric-products" class="metric-value">0</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">OCR Images Processed</div>
+                        <div id="metric-ocr" class="metric-value">0</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Avg Confidence</div>
+                        <div id="metric-confidence" class="metric-value">0%</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Failures</div>
+                        <div id="metric-failures" class="metric-value">0</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="history-section">
+            <h2 class="section-title">Historical Jobs</h2>
+            
+            <div class="table-container">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Job ID</th>
+                            <th>Platforms</th>
+                            <th>Type</th>
+                            <th>Priority</th>
+                            <th>Products Scanned</th>
+                            <th>Violations Found</th>
+                            <th>Status</th>
+                            <th>Completed</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body">
+                        <!-- Historical data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button id="history-prev-btn" class="page-btn">Previous</button>
+                <span id="history-page-info" class="page-info">Page 1 of 1</span>
+                <button id="history-next-btn" class="page-btn">Next</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-tooltip">Need help? Chat with us!</div>
+        <button id="chatbotBtn" class="chatbot-btn">
+            <i class="fas fa-comments"></i>
+        </button>
+    </div>
+
+    <script src="scanner.js"></script>
+</body>
+</html>
